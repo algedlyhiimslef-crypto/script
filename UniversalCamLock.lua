@@ -163,7 +163,7 @@ local window = make("Frame", {
 	Name = "Window",
 	AnchorPoint = Vector2.new(0.5, 0.5),
 	Position = UDim2.fromScale(0.5, 0.5),
-	Size = UDim2.fromOffset(260, 178),
+	Size = UDim2.fromOffset(260, 240),
 	BackgroundColor3 = Color3.fromRGB(10, 10, 10),
 	BorderSizePixel = 0,
 }, ui)
@@ -209,6 +209,29 @@ local closeButton = make("TextButton", {
 	TextColor3 = Color3.fromRGB(220, 220, 220),
 }, window)
 rounded(closeButton, 4)
+
+make("TextLabel", {
+	BackgroundTransparency = 1,
+	Position = UDim2.fromOffset(12, 172),
+	Size = UDim2.new(1, -24, 0, 14),
+	Font = Enum.Font.Gotham,
+	Text = "P  -  close / open menu",
+	TextSize = 11,
+	TextColor3 = Color3.fromRGB(120, 120, 120),
+	TextXAlignment = Enum.TextXAlignment.Left,
+}, window)
+
+local discordButton = make("TextButton", {
+	Position = UDim2.fromOffset(12, 194),
+	Size = UDim2.new(1, -24, 0, 34),
+	BackgroundColor3 = Color3.fromRGB(18, 18, 18),
+	AutoButtonColor = false,
+	Font = Enum.Font.Gotham,
+	Text = "COPY DISCORD",
+	TextSize = 13,
+	TextColor3 = Color3.fromRGB(220, 220, 220),
+}, window)
+rounded(discordButton, 4)
 
 local reopenButton = make("TextButton", {
 	Position = UDim2.fromOffset(16, 16),
@@ -258,6 +281,22 @@ keybindButton.Activated:Connect(function()
 	keyCapture = true
 	keybindButton.Text = "PRESS A KEY"
 end)
+
+local function copyDiscord()
+	local copy = setclipboard or set_clipboard or toclipboard
+	if type(copy) == "function" then
+		pcall(copy, DISCORD)
+	end
+	discordButton.Text = "COPIED TO CLIPBOARD"
+	task.delay(1.2, function()
+		if gv.camlock_gen ~= gen then
+			return
+		end
+		discordButton.Text = "COPY DISCORD"
+	end)
+end
+
+discordButton.Activated:Connect(copyDiscord)
 
 -- ============================================================
 -- targets
@@ -413,7 +452,7 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
 	if suppressUntil > os.clock() then
 		return
 	end
-	if input.KeyCode == Enum.KeyCode.RightShift then
+	if input.KeyCode == Enum.KeyCode.P then
 		setMenuOpen(not menuOpen)
 		return
 	end
